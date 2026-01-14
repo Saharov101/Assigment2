@@ -1,47 +1,34 @@
 import java.util.ArrayList;
 
 public class Main {
-    public static void main(String[] args){
-        Library library = new Library("City Library");
+    public static void main(String[] args) {
+        DB db = new DB();
+        db.createTable();
 
-        LibraryItem book1 = new Book(1, "Clean Code", "Robert Martin");
-        LibraryItem book2 = new Book(2, "C++ Primer", "Stanley Lippman");
-        LibraryItem mag1 = new Magazine(3, "National Geographic", 202);
+        System.out.println("--- 1. ADDING ITEMS (CREATE) ---");
+        try { db.addItem(new Book(1, "Clean Code", "Robert Martin")); } catch (Exception e) {}
+        try { db.addItem(new Book(2, "The Pragmatic Programmer", "Andrew Hunt")); } catch (Exception e) {}
+        try { db.addItem(new Magazine(101, "National Geographic", 202)); } catch (Exception e) {}
+        try { db.addItem(new Magazine(102, "TIME Magazine", 55)); } catch (Exception e) {}
 
-        LibraryUser user1 = new LibraryUser("Madi", 101);
-        LibraryUser user2 = new LibraryUser("Madiyar", 102);
+        System.out.println("\n--- 2. READING ITEMS (READ) ---");
+        ArrayList<LibraryItem> items = db.getAllItems();
+        for (LibraryItem item : items) {
+            System.out.println(item);
+        }
 
-        library.addItem(book1);
-        library.addItem(book2);
-        library.addItem(mag1);
+        System.out.println("\n--- 3. MODIFYING STATUS (UPDATE) ---");
+        System.out.println("Updating ID 1 to 'Taken'...");
+        db.updateStatus(1, true);
 
-        library.addUser(user1);
-        library.addUser(user2);
+        System.out.println("\n--- 4. REMOVING ITEM (DELETE) ---");
+        System.out.println("Deleting ID 102...");
+        db.deleteItem(102);
 
-        library.printAllItems();
-        System.out.println();
-
-        library.takeItem(book1, user1);
-        library.takeItem(book1, user2);
-        System.out.println();
-
-        System.out.println("Searching for 'C++ Primer'");
-        LibraryItem found = library.findByTitle("C++ Primer");
-        System.out.println(found != null ? found : "Not found");
-        System.out.println();
-
-        System.out.println("Sorting items by title:");
-        library.sortItemsByTitle();
-        library.printAllItems();
-        System.out.println();
-
-        Book copyOfBook1 = new Book(1, "Clean Code", "Robert Martin");
-        System.out.println("Is book 1 equal to book 1?" + book1.equals(copyOfBook1));
-        System.out.println("Book1 hashcode: " + book1.hashCode());
-        System.out.println("Second book1 hashcode: " + copyOfBook1.hashCode());
-        System.out.println();
-
-        library.returnItem(book1, user1);
-        System.out.println();
+        System.out.println("\n--- 5. FINAL CHECK ---");
+        items = db.getAllItems();
+        for (LibraryItem item : items) {
+            System.out.println(item);
+        }
     }
 }
